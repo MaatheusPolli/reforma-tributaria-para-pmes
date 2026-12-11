@@ -1,0 +1,6 @@
+(() => {
+  const form=document.querySelector('#form'), result=document.querySelector('#result');
+  form.addEventListener('input',()=>result.classList.remove('show'));
+  form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const n=id=>document.getElementById(id).valueAsNumber, r=simular(n('base'),n('ibs'),n('cbs'),n('credito')), money=x=>x.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});document.querySelector('#detail').textContent=`IBS bruto: ${money(r.brutoIbs)}; CBS bruta: ${money(r.brutoCbs)}; total após crédito informado: ${money(r.total)}. Hipóteses para ${document.getElementById('setor').value} / ${document.getElementById('regime').value}.`;result.classList.add('show')});
+  const agenda=document.querySelector('#agenda'), events=[];agenda.addEventListener('submit',e=>{e.preventDefault();if(!agenda.reportValidity())return;events.push({date:document.getElementById('data').value, name:document.getElementById('evento').value.trim()});events.sort((a,b)=>a.date.localeCompare(b.date));const list=document.querySelector('#eventos');list.replaceChildren();for(const event of events){const li=document.createElement('li');li.textContent=`${event.date.split('-').reverse().join('/')} — ${event.name}`;list.append(li)}agenda.reset()});
+})();
